@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Лабораторная работа № 11. Фильтры</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <h1>Фильтры</h1>
+      <p class="note">
+        Статические и динамические фильтры для рисунков и текста.
+      </p>
+
+      <section class="task">
+        <h2>Статические фильтры</h2>
+        <p class="caption">
+          Выберите фильтр переключателем: он применяется и к рисунку, и к
+          тексту.
+        </p>
+        <form name="staticForm" onsubmit="return false;">
+          <div class="options">
+            <label
+              ><input
+                type="radio"
+                name="flt"
+                value="none"
+                checked
+                onclick="applyFilter(this.value)"
+              />
+              Без фильтра</label
+            >
+            <label
+              ><input
+                type="radio"
+                name="flt"
+                value="rotate"
+                onclick="applyFilter(this.value)"
+              />
+              Поворот на 30°</label
+            >
+            <label
+              ><input
+                type="radio"
+                name="flt"
+                value="flipH"
+                onclick="applyFilter(this.value)"
+              />
+              Отражение по горизонтали</label
+            >
+            <label
+              ><input
+                type="radio"
+                name="flt"
+                value="flipV"
+                onclick="applyFilter(this.value)"
+              />
+              Отражение по вертикали</label
+            >
+            <label
+              ><input
+                type="radio"
+                name="flt"
+                value="zoom"
+                onclick="applyFilter(this.value)"
+              />
+              Увеличение в 1,5 раза</label
+            >
+            <label
+              ><input
+                type="radio"
+                name="flt"
+                value="alpha"
+                onclick="applyFilter(this.value)"
+              />
+              Прозрачность 40%</label
+            >
+          </div>
+        </form>
+        <div class="stage">
+          <div id="fxbox">
+            <img id="pic1" src="picture1.png" alt="Домик у холмов" />
+            <p id="text1">Фильтры для рисунка и текста</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="task">
+        <h2>Размер рисунка</h2>
+        <p class="caption">
+          Выберите размер в списке: рисунок изменится, сохранив пропорции.
+        </p>
+        <form name="sizeForm" onsubmit="return false;">
+          <div class="size-area">
+            <div class="size-pic">
+              <img id="pic2" src="picture1.png" alt="Домик у холмов" />
+            </div>
+            <div class="size-select">
+              <label for="sizeList">Размер рисунка</label>
+              <select id="sizeList" name="sizeList" onchange="resizePicture()">
+                <option value="150">Маленький, 150 px</option>
+                <option value="250" selected>Средний, 250 px</option>
+                <option value="350">Большой, 350 px</option>
+                <option value="450">Очень большой, 450 px</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="task">
+        <h2>Динамический фильтр</h2>
+        <p class="caption">
+          Щёлкните по рисунку: второй рисунок плавно проявляется с эффектом
+          размытия. Повторный щелчок возвращает первый рисунок.
+        </p>
+        <div class="reveal" id="reveal" onclick="toggleSecond()">
+          <img id="first" src="picture1.png" alt="Дневной рисунок" />
+          <img id="second" src="picture2.png" alt="Ночной рисунок" />
+        </div>
+        <p class="line">
+          Сейчас показан: <strong id="shown">рисунок 1</strong>
+        </p>
+      </section>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
